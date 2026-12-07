@@ -64,3 +64,8 @@ Printed on the page itself, in the "What this cannot know" view:
 ## Licence
 
 MIT. See `LICENSE`.
+
+## Live status
+
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![make.fun · reward](https://make.fun/badge/token-radar-01/reward.svg)](https://make.fun/bounty/token-radar-01)
