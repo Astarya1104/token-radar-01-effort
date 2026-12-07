@@ -1,0 +1,19 @@
+{
+  "name": "token-radar-01",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A pre-token DeFi radar that answers where a week of farm effort is worth most, and why this protocol and not the one below it.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node --experimental-strip-types main.ts --input ../qwork/kitTR/token-radar-01-kit/input/snapshot.json",
+    "shots": "node --experimental-strip-types shots.ts --out out",
+    "verify": "node --experimental-strip-types verify.ts --out out --input ../qwork/kitTR/token-radar-01-kit/input/snapshot.json"
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}

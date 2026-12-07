@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token launch radar: where a week of farm effort pays most</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true"></span>
+    <span class="brand-name">token&nbsp;radar &middot; pre-token protocols</span></div>
+  <nav class="views" aria-label="Views">
+    <button id="nav-board" data-view="board" aria-pressed="true">Board</button>
+    <button id="nav-method" data-view="method" aria-pressed="false">Method</button>
+    <button id="nav-limits" data-view="limits" aria-pressed="false">What this cannot know</button>
+  </nav>
+  <div class="top-meta">
+    <span id="meta-snapshot">&mdash;</span>
+    <span id="meta-source">&mdash;</span>
+  </div>
+</header>
+
+<main id="board" tabindex="-1">
+
+  <section id="view-board" class="view" aria-label="Board">
+    <div class="lede">
+      <div>
+        <h1>Which pre-token protocol is worth a week of farm effort, and why this one and not the one below it</h1>
+        <p id="lede-text">Two ranks, one list. <b>Value rank</b> is the model&rsquo;s own claim about a protocol&rsquo;s
+          implied value: what a comparable protocol that already trades is worth over its TVL, applied to this one&rsquo;s.
+          <b>Effort rank</b> is the reader&rsquo;s question: the same reward weighed against how much a week of farming
+          that protocol actually costs in gas, steps and bridging. A row can top one and sit far down the other, and
+          the page says so rather than hiding it.</p>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+
+    <div class="controls">
+      <div class="field">
+        <label for="sort">Order by</label>
+        <select id="sort">
+          <option value="rank">Value rank (the model&rsquo;s claim)</option>
+          <option value="effort_rank">Effort rank (worth a week?)</option>
+          <option value="value">Implied value, highest first</option>
+          <option value="odds">Odds of a token, highest first</option>
+          <option value="tvl">TVL, highest first</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="q">Find</label>
+        <input id="q" type="search" placeholder="name, slug or category" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="cat">Category</label>
+        <select id="cat"><option value="">All categories</option></select>
+      </div>
+      <div class="field">
+        <label for="chains">Chains</label>
+        <select id="chains">
+          <option value="">Any chain count</option>
+          <option value="1">Exactly 1 chain</option>
+          <option value="2-3">2 to 3 chains</option>
+          <option value="4-6">4 to 6 chains</option>
+          <option value="7-99">7 or more chains</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="band">TVL</label>
+        <select id="band">
+          <option value="">Any TVL</option>
+          <option value="0-5">Under $5M</option>
+          <option value="5-25">$5M to $25M</option>
+          <option value="25-100">$25M to $100M</option>
+          <option value="100-1e12">$100M and up</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="conf">Confidence</label>
+        <select id="conf">
+          <option value="">Any confidence</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </div>
+      <span class="count" id="count" role="status">&mdash;</span>
+    </div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <caption class="sr">Pre-token protocols, ranked by value rank and by effort rank</caption>
+          <thead><tr id="head"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <p>No protocol matches these filters. Loosen one, or clear the find box.</p>
+        <button class="button" id="reset">Clear every filter</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-method" class="view" hidden aria-label="Method"></section>
+  <section id="view-limits" class="view" hidden aria-label="What this radar cannot know"></section>
+</main>
+
+<aside id="detail" class="detail" hidden aria-label="Protocol detail" role="dialog" aria-modal="false">
+  <div class="detail-head">
+    <div>
+      <span class="sub" id="detail-eyebrow">&mdash;</span>
+      <h2 id="detail-name">&mdash;</h2>
+      <p class="sub" id="detail-sub">&mdash;</p>
+    </div>
+    <button class="close" id="detail-close">Close</button>
+  </div>
+  <div id="detail-body"></div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="model.js"></script>
+<script src="method.js"></script>
+<script src="board.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
